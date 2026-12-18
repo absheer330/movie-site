@@ -15,6 +15,7 @@ function ActorList({ title, actors }) {
             popularity={actor.popularity}
             oscars={actor.oscars}
             photo={actor.photo}
+            movieIds={actor.movieIds}
           />
         ))}
       </div>
