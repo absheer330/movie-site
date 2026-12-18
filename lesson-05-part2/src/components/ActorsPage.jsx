@@ -1,9 +1,21 @@
+import { useState } from "react";
 import ActorList from "./ActorList.jsx";
 import ActorsToolbar from "./ActorsToolbar.jsx";
 import { actors } from "../data/actors.js";
 
 function ActorsPage() {
+  const [query, setQuery] = useState("");
+
   const popularActors = actors.filter(actor => actor.popularity >= 90);
+
+  const text = query.trim().toLowerCase();
+
+  let shownActors = actors;
+  if (text !== "") {
+    shownActors = shownActors.filter(actor =>
+      actor.name.toLowerCase().includes(text)
+    );
+  }
 
   return (
     <>
@@ -15,11 +27,11 @@ function ActorsPage() {
       <ActorList title="שחקנים פופולריים" actors={popularActors} />
 
       <div className="toolbar">
-        <ActorsToolbar />
+        <ActorsToolbar query={query} onQueryChange={setQuery} />
         <button className="btn">רק זוכי אוסקר</button>
       </div>
 
-      <ActorList title="כל השחקנים" actors={actors} />
+      <ActorList title="כל השחקנים" actors={shownActors} />
     </>
   );
 }

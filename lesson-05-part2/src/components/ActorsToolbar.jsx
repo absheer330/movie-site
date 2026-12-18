@@ -1,11 +1,17 @@
 import "./SearchBar.css";
 
-function ActorsToolbar() {
+function ActorsToolbar({ query, onQueryChange }) {
   return (
     <div className="search-bar">
       <label className="search-bar__field search-bar__field--grow">
         <span className="search-bar__label">חיפוש</span>
-        <input className="search-bar__input" type="text" placeholder="שם השחקן..." />
+        <input
+          className={query ? "search-bar__input search-bar__input--active" : "search-bar__input"}
+          type="text"
+          placeholder="שם השחקן..."
+          value={query}
+          onChange={e => onQueryChange(e.target.value)}
+        />
       </label>
 
       <label className="search-bar__field">
