@@ -10,14 +10,14 @@ function Header({ page, onPageChange }) {
         </a>
         <nav className="header__nav">
           <button
-            className={page === "movies" ? "header__link--active" : "header__link"}
+            className={page === "movies" ? "header__link header__link--active" : "header__link"}
             onClick={() => onPageChange("movies")}
           >
             סרטים
           </button>
           <button
             className={page === "actors" ? "header__link header__link--active" : "header__link"}
-            onClick={onPageChange("actors")}
+            onClick={() => onPageChange("actors")}
           >
             שחקנים
           </button>

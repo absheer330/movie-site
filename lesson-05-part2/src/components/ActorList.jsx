@@ -8,7 +8,8 @@ function ActorList({ title, actors }) {
       <div className="actor-list__grid">
         {actors.map(actor => (
           <ActorCard
-            fullName={actor.name}
+           key={actor.id}
+            name={actor.name}
             birthYear={actor.birthYear}
             country={actor.country}
             popularity={actor.popularity}
