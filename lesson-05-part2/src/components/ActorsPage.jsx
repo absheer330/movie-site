@@ -1,13 +1,16 @@
 import { useState } from "react";
 import ActorList from "./ActorList.jsx";
 import ActorsToolbar from "./ActorsToolbar.jsx";
+import MovieList from "./MovieList.jsx";
 import { actors } from "../data/actors.js";
+import { movies } from "../data/movies.js";
 
 function ActorsPage() {
   const [query, setQuery] = useState("");
   const [onlyOscars, setOnlyOscars] = useState(false);
   const [country, setCountry] = useState("all");
   const [sortBy, setSortBy] = useState("name");
+  const [selectedActorId, setSelectedActorId] = useState(null);
 
   const popularActors = actors.filter(actor => actor.popularity >= 90);
   const countries = [...new Set(actors.map(actor => actor.country))];
@@ -28,6 +31,11 @@ function ActorsPage() {
   shownActors = [...shownActors].sort(compareActors);
 
   const isFiltered = text !== "" || country !== "all" || onlyOscars;
+
+  const selectedActor = actors.find(actor => actor.id === selectedActorId);
+  const selectedMovies = selectedActor
+    ? movies.filter(movie => selectedActor.movieIds.includes(movie.id))
+    : [];
 
   function compareActors(a, b) {
     if (sortBy === "age") {
@@ -55,7 +63,27 @@ function ActorsPage() {
         <p>מי משחק בסרטים שבקטלוג שלנו.</p>
       </section>
 
-      <ActorList title="שחקנים פופולריים" actors={popularActors} />
+      {selectedActor && (
+        <section className="actor-movies">
+          <button
+            className="btn actor-movies__close"
+            onClick={() => setSelectedActorId(null)}
+          >
+            סגירה
+          </button>
+          <MovieList
+            title={`הסרטים של ${selectedActor.name}`}
+            movies={selectedMovies}
+          />
+        </section>
+      )}
+
+      <ActorList
+        title="שחקנים פופולריים"
+        actors={popularActors}
+        selectedId={selectedActorId}
+        onSelect={setSelectedActorId}
+      />
 
       <div className="toolbar">
         <ActorsToolbar
@@ -83,6 +111,8 @@ function ActorsPage() {
       <ActorList
         title={`כל השחקנים (${shownActors.length})`}
         actors={shownActors}
+        selectedId={selectedActorId}
+        onSelect={setSelectedActorId}
       />
     </>
   );
