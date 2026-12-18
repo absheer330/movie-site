@@ -7,6 +7,7 @@ function ActorsPage() {
   const [query, setQuery] = useState("");
   const [onlyOscars, setOnlyOscars] = useState(false);
   const [country, setCountry] = useState("all");
+  const [sortBy, setSortBy] = useState("name");
 
   const popularActors = actors.filter(actor => actor.popularity >= 90);
   const countries = [...new Set(actors.map(actor => actor.country))];
@@ -23,6 +24,20 @@ function ActorsPage() {
   }
   if (onlyOscars) {
     shownActors = shownActors.filter(actor => actor.oscars > 0);
+  }
+  shownActors = [...shownActors].sort(compareActors);
+
+  function compareActors(a, b) {
+    if (sortBy === "age") {
+      return b.birthYear - a.birthYear;
+    }
+    if (sortBy === "popularity") {
+      return b.popularity - a.popularity;
+    }
+    if (sortBy === "movies") {
+      return b.movieIds.length - a.movieIds.length;
+    }
+    return a.name.localeCompare(b.name);
   }
 
   return (
@@ -41,6 +56,8 @@ function ActorsPage() {
           country={country}
           onCountryChange={setCountry}
           countries={countries}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
         />
         <button
           className={onlyOscars ? "btn btn--active" : "btn"}

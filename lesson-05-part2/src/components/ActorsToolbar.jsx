@@ -1,6 +1,14 @@
 import "./SearchBar.css";
 
-function ActorsToolbar({ query, onQueryChange, country, onCountryChange, countries }) {
+function ActorsToolbar({
+  query,
+  onQueryChange,
+  country,
+  onCountryChange,
+  countries,
+  sortBy,
+  onSortChange,
+}) {
   return (
     <div className="search-bar">
       <label className="search-bar__field search-bar__field--grow">
@@ -32,7 +40,11 @@ function ActorsToolbar({ query, onQueryChange, country, onCountryChange, countri
 
       <label className="search-bar__field">
         <span className="search-bar__label">מיון</span>
-        <select className="search-bar__input">
+        <select
+          className="search-bar__input"
+          value={sortBy}
+          onChange={e => onSortChange(e.target.value)}
+        >
           <option value="name">לפי שם</option>
           <option value="age">לפי גיל</option>
           <option value="popularity">לפי פופולריות</option>
