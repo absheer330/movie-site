@@ -98,3 +98,7 @@
 .movie-card__like:hover {
   background: var(--surface);
 }
+.movie-card__actors {
+  font-size: 13px;
+  color: var(--muted);
+}
