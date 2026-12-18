@@ -5,6 +5,7 @@ import { actors } from "../data/actors.js";
 
 function ActorsPage() {
   const [query, setQuery] = useState("");
+  const [onlyOscars, setOnlyOscars] = useState(false);
 
   const popularActors = actors.filter(actor => actor.popularity >= 90);
 
@@ -15,6 +16,9 @@ function ActorsPage() {
     shownActors = shownActors.filter(actor =>
       actor.name.toLowerCase().includes(text)
     );
+  }
+  if (onlyOscars) {
+    shownActors = shownActors.filter(actor => actor.oscars > 0);
   }
 
   return (
@@ -28,7 +32,12 @@ function ActorsPage() {
 
       <div className="toolbar">
         <ActorsToolbar query={query} onQueryChange={setQuery} />
-        <button className="btn">רק זוכי אוסקר</button>
+        <button
+          className={onlyOscars ? "btn btn--active" : "btn"}
+          onClick={() => setOnlyOscars(!onlyOscars)}
+        >
+          רק זוכי אוסקר
+        </button>
       </div>
 
       <ActorList title="כל השחקנים" actors={shownActors} />
